@@ -112,7 +112,7 @@ def wordcountAscending():
     print(top)
     top.cumsum()
     top.plot(xlabel=column, ylabel="amount", rot=50)
-    plt.xticks(np.arange(len(top.index)), top.index, ha='right')
+    plt.xticks(np.arange(len(top.array)), top.array, ha='right')
     plt.show()
     
 

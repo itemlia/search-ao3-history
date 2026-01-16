@@ -64,9 +64,11 @@ def searchHistory(column, topAmount):
     else:
         print(top)
         top.cumsum()
-        top.plot()
-        plt.savefig(sys.stdout.buffer)
-        sys.stdout.flush()
+        top.plot(xlabel=column, ylabel="amount", rot=50)
+        plt.xticks(np.arange(len(top.index)), top.index, ha='right')
+        plt.show()
+        
+        
 
     print("would you like to search a new column?")
     answer = input()
@@ -109,9 +111,10 @@ def wordcountAscending():
 
     print(top)
     top.cumsum()
-    top.plot()
-    plt.savefig(sys.stdout.buffer)
-    sys.stdout.flush()
+    top.plot(xlabel=column, ylabel="amount", rot=50)
+    plt.xticks(np.arange(len(top.index)), top.index, ha='right')
+    plt.show()
+    
 
     
     print("thanks for searching!")

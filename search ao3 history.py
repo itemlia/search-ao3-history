@@ -1,5 +1,13 @@
+#%% 
 import pandas as pd
-ao3History = pd.read_excel("change this to your ao3 history spreadsheet filepath", thousands=',')
+import matplotlib as m
+m.rc('font', family='TakaoPGothic')
+import matplotlib.pyplot as plt
+import numpy as np
+import sys as sys
+
+#ao3History = pd.read_excel("change this to your ao3 history spreadsheet filepath", thousands=',')
+ao3History = pd.read_excel("C:/Users/lia/Downloads/ao3_expanded2.xlsx", thousands=',')
 
 global gTopOrBottom
 
@@ -55,6 +63,10 @@ def searchHistory(column, topAmount):
         searchHistory(column, topAmountRedo)
     else:
         print(top)
+        top.cumsum()
+        top.plot()
+        plt.savefig(sys.stdout.buffer)
+        sys.stdout.flush()
 
     print("would you like to search a new column?")
     answer = input()
@@ -96,6 +108,10 @@ def wordcountAscending():
         top = result.tail(k)
 
     print(top)
+    top.cumsum()
+    top.plot()
+    plt.savefig(sys.stdout.buffer)
+    sys.stdout.flush()
 
     
     print("thanks for searching!")
@@ -130,3 +146,5 @@ if column == "wordcount":
         checkSort()
 else:
     checkSort()
+
+# %%

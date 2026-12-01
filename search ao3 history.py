@@ -7,7 +7,7 @@ import numpy as np
 import sys as sys
 
 #ao3History = pd.read_excel("change this to your ao3 history spreadsheet filepath", thousands=',')
-ao3History = pd.read_excel("C:/Users/lia/Downloads/ao3_expanded2.xlsx", thousands=',')
+ao3History = pd.read_excel("C:/Users/lia/Downloads/ao3_history.xlsx", thousands=',')
 
 global gTopOrBottom
 
@@ -45,6 +45,9 @@ column = input()
 
 
 def searchHistory(column, topAmount):
+
+    yearWC = ao3History["wordcount"].sum()
+    print("total wordcount for the year = ", yearWC)
 
     values = ao3History[column].values
     toSearch = pd.Series(values)
